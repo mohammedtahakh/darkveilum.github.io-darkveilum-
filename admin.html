@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DARKVEILUM — Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">DARK<span>VEILUM</span></a>
+    <span class="admin-label">ADMIN CONTROL</span>
+    <button id="signout" class="button secondary hidden">Sign out</button>
+  </header>
+
+  <main class="wrap">
+    <section id="setup-warning" class="notice hidden">
+      Supabase is not configured. Create <code>supabase-config.js</code> from the example file and add your project URL and publishable key.
+    </section>
+
+    <section id="login-panel" class="panel login-panel">
+      <p class="eyebrow">PRIVATE ACCESS</p>
+      <h1>Admin login</h1>
+      <p class="muted">Sign in with the administrator account you created in Supabase Authentication.</p>
+      <form id="login-form">
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="heading-row">
+        <div><p class="eyebrow">STORE MANAGEMENT</p><h1>Dashboard</h1></div>
+        <span class="status">CONNECTED</span>
+      </div>
+      <div class="stats">
+        <article class="stat"><span>Products</span><strong id="product-count">—</strong></article>
+        <article class="stat"><span>Active products</span><strong id="active-count">—</strong></article>
+        <article class="stat"><span>Categories</span><strong id="category-count">—</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">CATALOG</p><h2>Add a product</h2></div></div>
+        <form id="product-form" class="product-form">
+          <label>Product name<input id="product-name" required maxlength="120" placeholder="Example: Resilient Oversized T-shirt"></label>
+          <label>Category<select id="product-category"><option value="">No category</option></select></label>
+          <label>Price (MAD)<input id="product-price" type="number" min="0" step="0.01" required></label>
+          <label>Stock quantity<input id="product-stock" type="number" min="0" step="1" value="0"></label>
+          <label class="wide">Description<textarea id="product-description" rows="4" placeholder="Product description..."></textarea></label>
+          <label class="wide">Product image<input id="product-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label class="check"><input id="product-featured" type="checkbox"> Featured product</label>
+          <label class="check"><input id="product-active" type="checkbox" checked> Active / visible in store</label>
+          <button class="button wide" type="submit">Save product</button>
+        </form>
+        <p id="product-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><p class="eyebrow">INVENTORY</p><h2>Your products</h2></div><button id="refresh" class="button secondary">Refresh</button></div>
+        <div class="table-scroll">
+          <table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody id="products-body"><tr><td colspan="5">Loading…</td></tr></tbody></table>
+        </div>
+      </section>
+      <p class="footer-note">DARKVEILUM · Enter the veil. Stay aware.</p>
+    </section>
+  </main>
+</body>
+</html>
